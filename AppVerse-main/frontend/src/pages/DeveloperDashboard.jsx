@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useContext } from 'react';
+import ReactDOM from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import {
@@ -53,12 +54,13 @@ const AppFormModal = ({ editApp, onClose, onSuccess }) => {
     }
   };
 
-  return (
-    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+  return ReactDOM.createPortal(
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
         className="bg-[#171b1e] rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl border border-[#2a3036]"
       >
+        {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-[#2a3036] bg-[#202427]/20">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-[var(--primary-glow)] flex items-center justify-center">
@@ -71,6 +73,7 @@ const AppFormModal = ({ editApp, onClose, onSuccess }) => {
           </button>
         </div>
 
+        {/* Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="p-6 flex flex-col gap-5">
           <div className="grid grid-cols-2 gap-5">
             <Field label="App Name" error={errors.name?.message}>
@@ -126,7 +129,8 @@ const AppFormModal = ({ editApp, onClose, onSuccess }) => {
           </div>
         </form>
       </motion.div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -209,9 +213,9 @@ const DeveloperDashboard = () => {
 
       {/* ── Stats ── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
-        <StatCard icon={Package}  label="Published Apps"   value={apps.length} />
-        <StatCard icon={Download} label="Downloads"        value={totalDownloads.toLocaleString()} />
-        <StatCard icon={CheckCircle} label="Active Users"  value={apps.length ? Math.round(totalDownloads * 0.42).toLocaleString() : 0} />
+        <StatCard icon={Package} label="Published Apps" value={apps.length} />
+        <StatCard icon={Download} label="Downloads" value={totalDownloads.toLocaleString()} />
+        <StatCard icon={CheckCircle} label="Active Users" value={apps.length ? Math.round(totalDownloads * 0.42).toLocaleString() : 0} />
         <StatCard icon={BarChart2} label="Revenue/Installs" value={apps.length ? `$${Math.round(totalDownloads * 0.08).toLocaleString()}` : '$0'} />
       </div>
 
